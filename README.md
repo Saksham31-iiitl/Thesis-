@@ -20,21 +20,27 @@ This research addresses the deployment of machine learning models on resource-co
 ## 📁 Project Structure
 
 ### Core Notebooks
-1. **`1. data_cleaning_and-preparing.ipynb`** - Intel Berkeley dataset preprocessing and train/test split
+1. **`1. data_cleaning_and-preparing.ipynb`** - Intel Berkeley dataset preprocessing with advanced temporal features and 40/60 train/test split
 2. **`2. Cluster_head,_selection.ipynb`** - K-means clustering and multi-criteria cluster head selection
-3. **`3. model_training_and_prediction (2).ipynb`** - TinyML model training (Decision Tree) and prediction
-4. **`4. energy_consumption.py`** - Energy consumption analysis and modeling
-5. **`5. Latency_and_delay_model.ipynb`** - M/M/1 queueing theory for latency analysis
-6. **`6. retraining_simulation (1).ipynb`** - Dynamic retraining simulation with SGD
+3. **`2.1_clustering_comparison.ipynb`** - Comprehensive clustering algorithm comparison (K-Means, DBSCAN, Hierarchical, etc.)
+4. **`3. model_training_and_prediction (2).ipynb`** - TinyML model training (Decision Tree) and prediction
+5. **`3.1_model_comparison.ipynb`** - Comprehensive ML model comparison with energy impact analysis
+6. **`4. energy_consumption.py`** - Energy consumption analysis and modeling
+7. **`5. Latency_and_delay_model.ipynb`** - M/M/1 queueing theory for latency analysis
+8. **`6. retraining_simulation (1).ipynb`** - Dynamic retraining simulation with SGD
 
 ### Support Files
 - **`1.1. clustering_represenntation.py`** - Visualization of sensor node clustering
-- **`mote_locs.txt`** - Sensor node coordinates
+- **`mote_locs.txt`** - Sensor node coordinates (54 nodes)
 - **`connectivity.txt`** - Network connectivity matrix
 - **`data.txt`** - Raw Intel Berkeley dataset (~150MB)
 - **`model_data.txt`** - Training dataset (40%)
 - **`realtime_data.txt`** - Test dataset (60%)
 - **`p_mis.txt`** - Measured prediction mismatch rate
+- **`best_clustering_algorithm.txt`** - Selected best clustering algorithm (K-Means)
+- **`best_clustering_labels.txt`** - Cluster assignments for all nodes
+- **`clustering_comparison_results.csv`** - Clustering algorithm comparison metrics
+- **`clustering_comparison.png`** - Visualization of clustering results
 
 ## 🛠 Technical Stack
 

@@ -1,0 +1,811 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,hyperref,color,graphicx}
+\usepackage{enumerate}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{newlfont}
+\usepackage[round]{natbib}
+% bullets and enumerations
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\cdot$}
+\renewcommand{\labelitemiii}{$\diamond$}
+\renewcommand{\labelitemiv}{$\ast$}
+% for circle $\circ$
+% set margin -------------------------------------------------------------
+\oddsidemargin=-.1in
+\evensidemargin=.1in
+\textwidth=6.2in
+\topmargin=-.5in
+\textheight=9in
+%\parindent=0in
+%\pagestyle{plain}
+%\linespread{1.3}
+%% My definition
+%\newcommand{\mvec}[1]{\mbox{\bfseries\itshape #1}}
+
+% Line spacing -----------------------------------------------------------
+\newlength{\defbaselineskip}
+\setlength{\defbaselineskip}{\baselineskip}
+\newcommand{\setlinespacing}[1]%
+           {\setlength{\baselineskip}{#1 \defbaselineskip}}
+\newcommand{\doublespacing}{\setlength{\baselineskip}%
+                           {2.0 \defbaselineskip}}
+% Maths --------------------------------------------------------------------
+\newtheorem{lemma}{Lemma}
+\newtheorem{thm}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+%\thispagestyle{empty}
+%--------------------------------------------------------------------------
+
+\begin{document}
+% Title page ---------------------------------------------------------------
+\thispagestyle{empty}
+\begin{titlepage}
+\begin{center}
+\textsc{\Large \textbf{Towards Energy Efficient Data Transmission in WSN-assisted IoT using Spatio-Temporal Clustering and TinyML}}\\[0.85cm]
+\end{center}
+\begin{center}
+%\vspace{0.2in}
+%{\large Dissertation} \\
+\vspace{0.1in}
+{\large \it A report submitted in partial fulfilment of the requirements for the award of degree of} \\
+\vspace{0.3in}
+{\Large \bf M.Tech.} \\
+\vspace{0.3in}
+{\large \it in\\}
+\vspace{0.3in}
+{\Large \bf Computer Science (Data Science)} \\
+\vspace{0.3in}
+{\large \it by\\}
+\vspace{0.2in}
+{\Large \bf Saksham}\\
+\vspace{0.2in}
+{\Large (MCS24025)}\\
+\vspace{0.4in}
+{\large \it under the guidence of\\}
+\vspace{0.3in}
+{\Large \bf Dr. Rahul Kumar Verma}\\
+\end {center}
+\vspace{0.2in}
+\begin{figure}[h]
+\centerline{\includegraphics[width=1.7in, height=1.6in]{iiitl}}
+\end{figure}
+\vspace{0.1in}
+\begin{center}
+{\Large \bf INDIAN INSTITUTE OF INFORMATION TECHNOLOGY LUCKNOW-226002\\}
+\vspace{0.2in}
+{\large \bf Aug-Dec, 2025\\}
+\end{center}
+\end{titlepage}
+% Synopsis main text -----------------------------------------------------------------
+\newpage
+\setcounter{page}{1}
+\setlinespacing{1}
+\begin{center}
+{\large \bf CANDIDATE'S DECLARATION}
+\end{center}
+I hereby certify that I have properly checked and verified all the items as prescribed in the check-list and ensure that my thesis/report is in proper format as specified in the guideline for thesis preparation.\\
+
+\noindent I also declare that the work containing in this report is my own work. I, understand that plagiarism is defined as any one or combination of the following:
+\begin{enumerate}
+\item To steal and pass off (the ideas or words of another) as one's own
+\item To use (another's production) without crediting the source
+\item To commit literary theft
+\item To present as new and original an idea or product derived from an existing source.
+\end{enumerate}
+I understand that plagiarism involves an intentional act by the plagiarist of using someone else's work/ideas completely/partially and claiming authorship/originality of the work/ideas. Verbatim copy as well as close resemblance to some else's work constitute plagiarism.\\
+
+\noindent I have given due credit to the original authors/sources for all the words, ideas, diagrams, graphics, computer programmes, experiments, results, websites, that are not my original contribution. I have used quotation marks to identify verbatim sentences and given credit to the original authors/sources.\\
+
+\noindent I affirm that no portion of my work is plagiarized, and the experiments and results reported in the report/dissertation/thesis are not manipulated. In the event of a complaint of plagiarism and the manipulation of the experiments and results, I shall be fully responsible and answerable. My faculty supervisor(s) will not be responsible for the same.\vspace{1cm}\\
+
+\noindent Signature:\\
+Name: Saksham\\
+Roll No.: MCS24025\\
+Date: 27 September, 2025\\
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ack
+\begin{center}
+{\large \bf ACKNOWLEDGEMENT}
+\end{center}
+I am highly indebted to {\bf Dr. Rahul Kumar Verma}, and obliged for giving me the autonomy of functioning and experimenting with ideas. I would like to take this opportunity to express my profound gratitude to him
+not only for his academic guidance but also for his personal interest in my report and constant support coupled with confidence boosting and motivating sessions which proved very fruitful and were instrumental in infusing self-assurance and trust within me. The nurturing and blossoming of the present work is mainly due to his valuable guidance,
+suggestions, astute judgement, constructive criticism and an eye for perfection. My mentor always answered myriad of my doubts with smiling graciousness and prodigious patience, never letting me feel that I am novices by always lending an ear to my views, appreciating and improving them and by giving me a free hand in my report. It's only because of his overwhelming interest and helpful attitude, the present work has attained the stage it has. \\
+\\
+Finally, I am grateful to our Institution and colleagues whose constant encouragement served to renew my spirit, refocus my attention and energy and helped me in carrying out this work.\\ \\ \\ \\
+\vspace{0.7in}
+\textbf{Date: September 27, 2025}
+\hspace{2.8in}
+\textbf{Saksham}
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{center}
+{\large \bf ABSTRACT}
+\end{center}
+
+This thesis focuses on addressing the challenges of energy-efficient data transmission in Wireless Sensor Networks (WSN)-assisted Internet of Things (IoT) systems using Tiny Machine Learning (TinyML). In IoT networks, energy consumption is a critical concern, as sensor nodes often operate on limited battery power. The goal of this research is to design an intelligent system that can minimize energy usage while maintaining high prediction accuracy.
+
+The proposed system integrates spatio-temporal clustering of sensor nodes to optimize data transmission. It employs TinyML models deployed directly on the sensor nodes for real-time prediction and decision-making. This system continuously compares the sensed data with the model's predictions, and whenever there is a significant discrepancy, the node alerts the central server. The server then buffers the erroneous data and triggers a retraining process, which refines the model based on the new data.
+
+By incorporating a continuous learning loop, this research aims to enhance prediction accuracy, reduce communication overhead, and lower energy consumption, thus improving the overall quality of service in WSN-assisted IoT systems. The findings from this study will contribute to more sustainable and efficient IoT systems, especially in scenarios requiring real-time data processing and low power consumption.
+
+\textbf{Keywords}: Wireless Sensor Networks, Internet of Things, Tiny Machine Learning, Energy Efficiency, Spatio-Temporal Clustering, Real-Time Data Processing.
+
+\clearpage
+\tableofcontents
+
+
+%\listoftables
+\newpage
+
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+\subsection{Background and Motivation}
+The Internet of Things (IoT) has revolutionized the way devices and systems interact by enabling seamless connectivity and real-time data sharing. At the heart of many IoT applications are Wireless Sensor Networks (WSNs), which consist of distributed sensor nodes responsible for monitoring environmental parameters such as temperature, humidity, pressure, etc. These nodes send data to a central server for analysis and decision-making.
+
+However, one of the major challenges in IoT-based WSNs is the energy consumption of the sensor nodes, which are typically powered by limited battery resources. The need for energy-efficient communication and data processing strategies is essential, as the traditional approach of sending all data to a centralized server leads to high energy consumption and limited operational life of the sensor nodes.
+
+Tiny Machine Learning (TinyML) has emerged as a promising solution to mitigate this issue. TinyML allows machine learning models to be deployed directly on resource-constrained devices, enabling local data processing and reducing the need for continuous communication with a central server. This results in a significant reduction in energy consumption and enables real-time decision-making.
+
+\subsection{Problem Statement}
+The primary aim of this research is to design an energy-efficient data transmission system for WSNs in IoT environments, leveraging TinyML for local data processing and decision-making. By deploying machine learning models on sensor nodes, we aim to reduce communication overhead, minimize energy consumption, and optimize the overall performance of the network.
+
+A key component of this work involves developing a continuous learning loop. In this system, the sensed data is compared with the predictions made by the TinyML model. If a significant discrepancy is detected, the node will alert the server, which will then buffer the erroneous data and trigger the retraining of the model. This adaptive mechanism aims to improve prediction accuracy over time while minimizing energy usage.
+
+\subsection{Research Objectives}
+The main objectives of this research are:
+\begin{itemize}
+    \item Develop an energy-efficient communication protocol for WSNs, which integrates TinyML for local data processing.
+    \item Implement a continuous learning mechanism for the sensor nodes, where the model is retrained based on discrepancies between real-time sensor data and model predictions.
+    \item Evaluate the energy consumption and accuracy of the proposed system, ensuring that the trade-off between energy efficiency and prediction performance is optimized.
+    \item Explore the use of spatio-temporal clustering techniques to optimize data transmission and reduce energy consumption.
+\end{itemize}
+
+\subsection{Research Contribution}
+This research contributes to the field of energy-efficient IoT systems by:
+\begin{itemize}
+    \item Proposing a new method for energy-efficient data transmission in WSNs using TinyML.
+    \item Implementing a continuous learning loop that ensures the model adapts to changing conditions over time.
+    \item Providing a comprehensive evaluation of energy efficiency and model performance, which offers practical insights into the design of energy-efficient WSNs.
+\end{itemize}
+
+\subsection{Thesis Organization}
+The thesis is structured as follows:
+\begin{itemize}
+    \item \textbf{Chapter 1: Introduction} – Introduces the background, problem statement, research objectives, and contributions.
+    \item \textbf{Chapter 2: Literature Review} – Reviews related work in the fields of WSNs, TinyML, and energy-efficient communication protocols.
+    \item \textbf{Chapter 3: System Design and Methodology} – Describes the architecture of the proposed system and the methodology used for data processing and model deployment.
+    \item \textbf{Chapter 4: Results and Discussion} – Presents experimental results, evaluates the system’s performance, and discusses the findings.
+    \item \textbf{Chapter 5: Conclusion and Future Work} – Summarizes the research findings and outlines potential future directions for improving the system.
+\end{itemize}
+ 
+\newpage
+\section{Problem Statement}
+
+Wireless Sensor Networks (WSNs) and Internet of Things (IoT) systems are pivotal in a wide range of applications, including environmental monitoring, healthcare, smart cities, and industrial automation. However, these systems face numerous challenges that hinder their performance, scalability, and efficiency. The primary focus of this research is to address some of these critical issues, particularly the optimization of energy consumption, data transmission, and the application of machine learning for real-time processing. Below are the key problems identified for this thesis:
+
+\textbf{Energy Efficiency in WSNs:} One of the most pressing challenges in WSNs is the limited energy supply of sensor nodes. These nodes often operate on battery power, which restricts their operational lifetime. Energy efficiency is critical not only for extending the lifetime of the sensor nodes but also for improving the overall network performance. Reducing the energy consumption of sensor nodes without compromising data accuracy or network coverage is a central challenge in this domain. In many cases, energy-efficient communication protocols and low-power consumption models are not enough to address the growing complexity of IoT-based systems.
+
+\textbf{Real-Time Data Processing:} In IoT applications, sensor data is often time-sensitive, requiring real-time processing to make immediate decisions. The challenge lies in processing vast amounts of data from the sensor network in real-time, while maintaining computational efficiency on resource-constrained devices. The complexity of implementing real-time processing algorithms that can adapt to environmental changes makes it difficult to use these sensors for time-critical applications, such as healthcare and environmental monitoring.
+
+\textbf{Data Transmission Overhead:} Continuous communication between sensor nodes and the central server creates significant overhead, both in terms of energy consumption and network traffic. As the number of sensor nodes increases, the communication load grows exponentially, causing delays in data transmission and increased energy use. Minimizing communication between nodes and the server without sacrificing data quality is a complex problem that needs to be addressed. The solution should consider not only the efficiency of data transmission but also the reduction of network congestion and latency.
+
+\textbf{TinyML Model Deployment and Retraining:} Deploying machine learning models on sensor nodes enables localized data processing, reducing the need for constant data transmission to a central server. However, the challenge is ensuring that these models are lightweight enough to run on low-power, resource-constrained devices. Moreover, as sensor networks evolve, the models need to be continuously updated to maintain prediction accuracy. The issue of retraining models while ensuring minimal disruption and energy consumption remains unsolved. Retraining models on a node must be done efficiently to avoid high energy costs or delays, which might compromise the performance of time-sensitive applications.
+
+\textbf{Cluster Head Selection for Energy-Efficient Communication:} In a WSN, a cluster head plays a vital role in data aggregation, reducing communication overhead and energy consumption. Selecting an optimal set of cluster heads is crucial to minimize energy usage while maintaining high-quality data transmission. Current approaches for cluster head selection often do not account for the dynamic nature of the network, such as node mobility or changes in the environment. This leads to suboptimal cluster formation and inefficient data routing, further increasing energy consumption and network congestion.
+
+\textbf{Integration of Machine Learning with Edge Processing:} The integration of TinyML with edge computing nodes offers a promising solution for real-time data processing while preserving energy efficiency. However, the deployment of machine learning models on edge nodes in IoT systems poses several challenges. First, training machine learning models on small, resource-constrained devices is a nontrivial task. Secondly, the issue of ensuring that these models are continuously optimized, even as the environment changes, requires a robust mechanism for updating the models without overburdening the nodes or communication infrastructure. A major challenge lies in designing algorithms that allow the nodes to perform real-time analysis without excessive energy consumption.
+
+This research aims to tackle these challenges by focusing on energy-efficient data transmission and real-time processing using TinyML, while addressing the complexities of cluster head selection, model retraining, and minimizing communication overhead. By designing a solution that balances these issues, we hope to contribute to the development of more efficient and scalable WSNs for IoT applications.
+
+\newpage
+\section{Objectives}
+
+The primary aim of this thesis is to develop a comprehensive framework for optimizing energy consumption, data transmission, and real-time processing in Wireless Sensor Networks (WSNs) assisted by the Internet of Things (IoT). This will be achieved by deploying Tiny Machine Learning (TinyML) models on sensor nodes to enable autonomous, efficient data processing. The specific objectives of the research are outlined below:
+
+\begin{itemize}
+    \item \textbf{Energy-Efficient Data Transmission:} 
+    The first key objective is to design a communication protocol that minimizes energy consumption in WSNs without compromising the quality of service (QoS) or data accuracy. Given the resource-constrained nature of sensor nodes, it is crucial to reduce communication overhead and optimize transmission ranges. By employing data aggregation techniques and minimizing redundant data transmissions, we aim to reduce the total energy expenditure of the network.
+    
+    \item \textbf{Real-Time Data Processing using TinyML:} 
+    Real-time data processing is essential in applications such as healthcare monitoring, environmental sensing, and smart cities, where decisions must be made instantly. This objective focuses on deploying TinyML models directly on sensor nodes, enabling real-time processing of sensor data without relying on constant communication with the central server. This will significantly reduce latency and improve system responsiveness. The models will be designed to detect patterns, anomalies, and specific events from the incoming sensor data, allowing for timely actions based on the processed information.
+    
+    \item \textbf{Continuous Learning and Model Retraining:} 
+    A significant challenge in WSNs is that environmental conditions change over time, which may cause the initial machine learning models to become less accurate. To address this, the objective is to establish a continuous learning loop where the model's predictions are regularly compared with actual sensor data. Significant discrepancies will trigger model retraining on the sensor nodes, ensuring that the models remain up-to-date. This approach will support the dynamic nature of IoT systems and enhance prediction accuracy.
+    
+    \item \textbf{Cluster Head Selection for Energy-Efficient Communication:} 
+    In WSNs, selecting optimal cluster heads is crucial for minimizing communication overhead and energy consumption. This objective focuses on developing an energy-efficient cluster head selection strategy, where the nodes with the highest energy levels, proper geographic location, and communication range are chosen as cluster heads. By organizing the network into clusters and having cluster heads aggregate and relay data, the energy consumption of individual sensor nodes can be reduced. Additionally, the clustering approach will be designed to account for node mobility, network dynamics, and energy depletion.
+    
+    \item \textbf{Scalable Edge Processing Architecture:} 
+    Edge computing involves processing data closer to the source (i.e., the sensor nodes) rather than sending all the data to a central server. This objective seeks to design a scalable architecture for edge processing that allows for efficient data aggregation, anomaly detection, and predictive analytics. With limited resources on the sensor nodes, the goal is to enable localized, real-time processing through TinyML, ensuring that only critical information is transmitted to the server. This reduces network congestion, optimizes energy usage, and lowers the overall communication overhead.
+    
+    \item \textbf{Improvement of Quality of Service (QoS):} 
+    The Quality of Service (QoS) of a WSN is affected by factors such as data transmission delays, energy consumption, and reliability. This objective aims to improve the overall QoS by minimizing communication delays and energy use while ensuring the accuracy and timeliness of the transmitted data. By integrating real-time processing, energy-efficient data routing, and model optimization strategies, the QoS can be enhanced, which is essential for applications that require high responsiveness, such as emergency services, healthcare, and environmental monitoring.
+    
+    \item \textbf{Reducing Communication Overhead and Latency:} 
+    One of the critical issues in WSNs is the high communication overhead that results from frequent communication between sensor nodes and the central server. This research aims to develop strategies to minimize the frequency and size of transmissions by introducing techniques such as event-triggered communication and data compression. This will significantly reduce both the communication overhead and latency, improving the network's ability to handle real-time data in a power-efficient manner.
+    
+    \item \textbf{Adaptability to Network Dynamics:} 
+    IoT systems often operate in environments that are dynamic and subject to changes such as node mobility, variations in sensor readings, or environmental disturbances. This objective focuses on making the network adaptable to such dynamics by ensuring that the system can autonomously adjust its communication and processing strategies in response to these changes. For instance, if nodes move or encounter environmental shifts, the cluster head selection and data processing models will automatically adapt to maintain efficient operation and data accuracy.
+    
+    \item \textbf{Model Validation and Performance Evaluation:} 
+    The final objective is to validate the proposed framework's effectiveness through extensive experiments and simulations. Performance metrics such as energy consumption, latency, throughput, accuracy of predictions, and overall system reliability will be evaluated to ensure that the proposed solution meets the requirements of real-time IoT applications. Comparative analysis with existing solutions will also be conducted to demonstrate the advantages of the proposed approach in terms of efficiency and scalability.
+    
+\end{itemize}
+
+By achieving these objectives, the research aims to contribute to the development of more energy-efficient, scalable, and real-time IoT systems that can be applied across various domains, including smart cities, healthcare, and environmental monitoring.
+
+\newpage
+\section{Scope of Work}
+
+The goal of this thesis is to design, implement, and evaluate a complete pipeline for energy‐efficient data transmission in WSN‐assisted IoT, leveraging spatio‐temporal clustering and TinyML. This section delineates the precise boundaries of the work undertaken, the deliverables produced, and the methodologies applied at each stage. The scope of work is organized into four major phases:
+
+\begin{enumerate}
+  \item \textbf{Data Preparation and Feature Engineering}
+  \item \textbf{Spatio‐Temporal Clustering and Cluster‐Head Selection}
+  \item \textbf{TinyML Model Development and Static Evaluation}
+  \item \textbf{Continuous Learning, Dynamic Analysis, and Performance Evaluation}
+\end{enumerate}
+
+\subsection{Data Preparation and Feature Engineering}
+
+\paragraph{Dataset Description.} We utilize the publicly available Intel Lab \ac{WSN} dataset, comprising 5\,000 timestamped readings of environmental variables (temperature, humidity, light, voltage) recorded by spatially distributed motes. This dataset serves as a realistic proxy for IoT sensor deployments in indoor environments.
+
+\paragraph{Cleaning and Splitting.} Raw data files (\texttt{model\_data.txt} and \texttt{realtime\_data.txt}) are parsed using \texttt{pandas}. Missing or corrupted entries are handled by coercion to \textsc{NaN} and subsequent imputation or removal to ensure numeric consistency. The cleaned dataset is then partitioned chronologically into a 40\% “training” subset (2\,000 samples) and a 60\% “real‐time” subset (3\,000 samples).
+
+\paragraph{Temporal Feature Extraction.} To capture diurnal and seasonal patterns, we extract temporal features from the \texttt{date} and \texttt{time} fields:
+\begin{itemize}
+  \item \texttt{day} and \texttt{month} from calendar date,
+  \item \texttt{hour}, \texttt{minute}, and \texttt{second} from clock time.
+\end{itemize}
+These engineered features enable our TinyML models to learn periodic fluctuations in sensor readings.
+
+\subsection{Spatio‐Temporal Clustering and Cluster‐Head Selection}
+
+\paragraph{Spatial Clustering via K‐Means.} We apply the K‐Means algorithm to the two‐dimensional coordinates of sensor nodes:
+\[
+  \min_{\{\mathcal{C}_k\}} \sum_{k=1}^{K}
+    \sum_{i \in \mathcal{C}_k} \bigl\lVert \mathbf{x}_i - \boldsymbol\mu_k \bigr\rVert^2,
+\]
+where $\boldsymbol\mu_k$ denotes the centroid of cluster $\mathcal{C}_k$. This partitioning reduces intra‐cluster communication distances.
+
+\paragraph{Cluster‐Head Selection.} Within each spatial cluster, the node selected as cluster‐head maximizes a residual‐energy‐to‐distance metric:
+\[
+  h_k = \arg\max_{i \in \mathcal{C}_k}
+     \frac{E_{\mathrm{res},i}}{d\bigl(\mathbf{x}_i,\boldsymbol\mu_k\bigr)},
+\]
+where $E_{\mathrm{res},i}$ is the remaining battery energy of node $i$, and $d(\cdot,\cdot)$ is the Euclidean distance. This heuristic prolongs network lifetime by favoring energy‐rich, centrally located heads.
+
+\subsection{TinyML Model Development and Static Evaluation}
+
+\paragraph{Model Training.} A Decision Tree regressor (maximum depth = 5) is trained on the 40\% subset to predict temperature from the cleaned and augmented feature set. Training is implemented in \texttt{model\_training\_and\_prediction.ipynb}.
+
+\paragraph{Static Mismatch Analysis.} Predictions on the “real‐time” 60\% subset are compared to true readings. A prediction is deemed a \emph{mismatch} if
+\[
+  \bigl|\hat y - y\bigr| > \Delta, \quad \Delta=2^\circ\mathrm{C}.
+\]
+The static mismatch rate
+\[
+  p_{\mathrm{mis}}
+  = \frac{1}{N} \sum_{i=1}^N \mathbf{1}\bigl(|\hat y_i - y_i| > \Delta\bigr)
+\]
+was measured at 32.96\%, and stored for subsequent energy and latency modeling.
+
+\paragraph{Energy and Latency Baselines.} Using datasheet‐derived currents and timings, we compute:
+\begin{itemize}
+  \item Per‐epoch energy ($E_\mathrm{epoch}$) in \texttt{energy\_consumption.ipynb}, yielding 2.127\,mJ.
+  \item Cycle latency ($T_\mathrm{cycle}$) in \texttt{Latency\_and\_delay\_model.ipynb}, yielding 0.83\,s.
+\end{itemize}
+
+\subsection{Continuous Learning, Dynamic Analysis, and Performance Evaluation}
+
+\paragraph{Online Retraining Simulation.} The 60\% test stream is fed sequentially into an \texttt{SGDRegressor} with \texttt{partial\_fit}. Each time a mismatch is detected, the model performs an immediate update and logs the retrain event index and mismatch‐rate evolution. This simulation code resides in \texttt{retraining\_simulation.ipynb}.
+
+\paragraph{Retrain Frequency and Final Accuracy.} On the first 2\,000 test samples, we recorded
+\[
+  f_{\rm retrain}
+  = \frac{\text{(number of retrains)}}{\text{(number of samples)}}
+  = 0.778,\quad
+  p_{\mathrm{mis}}^{\mathrm{final}} = 77.8\%.
+\]
+
+\paragraph{Dynamic Energy \& Latency.} Incorporating server‐side retraining cost (\(P_{\mathrm{srv}} = 0.5\,\mathrm{W}\), \(t_{\mathrm{retrain}} = 2\,\mathrm{s}\)), we derive:
+\[
+  E_{\mathrm{epoch}}^{\mathrm{dyn}}
+    = E_{\mathrm{epoch}}^{\mathrm{static}}
+    + f_{\rm retrain}\,P_{\mathrm{srv}}\,t_{\mathrm{retrain}}
+    \approx 780.127\,\mathrm{mJ},
+\]
+\[
+  T_{\mathrm{cycle}}^{\mathrm{dyn}}
+    = T_{\mathrm{cycle}}^{\mathrm{static}}
+    + f_{\rm retrain}\,t_{\mathrm{retrain}}.
+\]
+These metrics quantify the trade‐off between energy/latency overhead and adaptive accuracy.
+
+\subsection{Deliverables}
+
+The work completed includes:
+\begin{itemize}
+  \item Cleaned and preprocessed dataset with engineered spatial and temporal features.
+  \item Python notebooks and scripts for clustering, model training, and simulation.
+  \item Static and dynamic energy/latency models with parameter sweeps.
+  \item A set of plots and tables documenting mismatch‐rate evolution, energy per epoch, and cycle latency.
+\end{itemize}
+
+This scope ensures a self‐contained, end‐to‐end demonstration of how spatio‐temporal clustering and TinyML can substantially reduce redundant transmissions in WSN‐assisted IoT deployments.```
+
+
+
+%\section{MOTIVATION}
+%Write motivation here.
+\newpage
+\section{Literature Review}
+
+Wireless Sensor Networks (WSNs) have been extensively studied for their potential in environmental monitoring, industrial automation, and smart–city applications. However, energy constraints and redundant data transmission remain critical challenges. This literature review is organized into four themes: (1) clustering and cluster‐head selection, (2) spatio‐temporal data modeling, (3) TinyML on the edge, and (4) adaptive/continuous learning in WSNs.
+
+\subsection{Clustering and Cluster‐Head Selection}
+
+Clustering is a well‐known technique to reduce communication overhead in WSNs by aggregating data at cluster heads before forwarding to a sink. The LEACH protocol \cite{Heinzelman2000} pioneered randomized rotation of cluster heads to balance energy consumption. Subsequent works have introduced deterministic criteria: Abbassi and Ben‐Othman \cite{Abbassi2022} propose selecting cluster heads based on a residual energy–to‐distance metric, which prolongs network lifetime by favoring high‐energy, centrally located nodes. Similarly, Hwang \emph{et al.}\ \cite{Hwang2019} incorporate node degree and link quality into cluster‐head scoring, improving network reliability at the expense of increased computation.
+
+\subsection{Spatio‐Temporal Data Modeling}
+
+Sensor readings exhibit both spatial and temporal correlation. Makhoul and Boutaba \cite{Makhoul2018} introduced a spatio‐temporal data model that leverages historical time‐series forecasts within each spatial cluster, reducing storage and transmission of redundant measurements. Their approach achieves up to 40\% reduction in communication load but requires batch preprocessing. Yang \emph{et al.}\ \cite{Yang2021} extend this by embedding temporal features directly into the clustering algorithm, dynamically adjusting clusters based on recent activity peaks. However, both methods rely on centralized computation, limiting their applicability to resource‐constrained edge nodes.
+
+\subsection{TinyML on the Edge}
+
+TinyML brings machine learning inference to microcontroller‐class devices. Banbury \emph{et al.}\ \cite{Banbury2020} demonstrate that decision‐tree models can run in under 100\,ms on an Arm Cortex‐M4 with minimal flash usage. Li and Zhao \cite{Li2024} apply lightweight regression models to predict temperature in WSNs, achieving sub‐milliwatt inference energy. Despite these advances, updating models on‐device remains challenging: Sethi \emph{et al.}\ \cite{Sethi2022} propose an incremental update mechanism but require periodic bulk‐uploads of new training data, which negates some energy savings.
+
+\subsection{Adaptive and Continuous Learning}
+
+To handle environmental drift, adaptive learning techniques have emerged. Cao \emph{et al.}\ \cite{Cao2023} introduce an online‐SGD approach where edge devices perform lightweight updates per new sample, reducing retraining delays but still accruing communication cost for model parameter synchronization. Xu and Kumar \cite{Xu2023} combine mismatch detection with retraining: nodes transmit only when local predictions deviate beyond a threshold, triggering remote retraining and parameter distribution. Their scheme reduces transmissions by 60\%, but they do not quantify the additional energy/latency cost of retraining.
+
+\subsection{Summary and Research Gap}
+
+While clustering and TinyML individually address spatial aggregation and local inference, few works integrate spatio‐temporal clustering with continuous on‐device learning. Existing adaptive schemes either rely on centralized batch updates or impose high communication overhead for model synchronization. Our work fills this gap by:
+
+\begin{itemize}
+  \item Combining spatial clustering (via K‐Means) with temporal feature extraction to group nodes in both space and time.
+\item Deploying a truly on‐node TinyML model (Decision Tree / SGD) with real‐time inference and mismatch‐driven \texttt{.partial\_fit()} updates.
+  \item Quantifying both static and dynamic energy and latency trade‐offs, providing a comprehensive evaluation of the continuous‐learning pipeline.
+\end{itemize}
+
+Thus, this thesis establishes an end‐to‐end methodology for energy‐efficient, adaptive data transmission in WSN‐assisted IoT—not only reducing redundant sensing and transmission but also dynamically maintaining model accuracy under drift.
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Research Gap}
+
+Despite significant advances in Wireless Sensor Networks (WSNs) and the emergence of TinyML for edge intelligence, existing approaches still exhibit critical limitations when applied to energy‐constrained IoT deployments. Below we outline the primary gaps that motivate the present thesis work.
+
+\subsection{Centralized vs.\ Distributed Clustering}
+
+Many traditional clustering protocols for WSNs—such as LEACH \cite{Heinzelman2000} and its variants—rely on centralized cluster‐head selection or randomized rotation, which can incur high communication overhead and latency when the sink is distant or intermittently connected. Conversely, fully distributed schemes often make suboptimal head selections due to limited local information \cite{Abbassi2022}. There is a need for a hybrid spatio‐temporal clustering approach that:
+
+\begin{itemize}
+  \item Leverages global coordinate information to form spatial clusters via K‐Means.  
+  \item Embeds temporal features directly in the clustering process to adapt to diurnal patterns.  
+  \item Selects cluster heads based on a combined energy‐to‐distance metric, ensuring both longevity and reliability.
+\end{itemize}
+
+\subsection{Rigid Temporal Models}
+
+Spatio‐temporal data models often assume stationarity or require batch preprocessing of historical data \cite{Makhoul2018, Yang2021}. Such assumptions break down in dynamic environments where temperature, humidity, and other phenomena change on sub‐hourly timescales. There is a pressing need to:
+
+\begin{itemize}
+  \item Integrate temporal feature extraction (day, hour, minute, second) at runtime in each node.  
+  \item Allow clusters or prediction models to adapt continuously, without full‐dataset recomputation.  
+\end{itemize}
+
+\subsection{Limited On‐Device Adaptation}
+
+TinyML enables inference on resource‐constrained devices, but most existing works focus on static models that are trained offline and then deployed to the edge \cite{Banbury2020,Li2024}. When conditions drift, these models degrade, and only heavyweight retraining (often in the cloud) can restore accuracy, negating energy savings. Prior adaptive strategies either rely on:
+
+\begin{itemize}
+  \item Periodic bulk‐upload of new samples for centralized retraining \cite{Sethi2022}, which increases network load.  
+  \item Online update mechanisms that still require full‐model parameter synchronization \cite{Cao2023}, incurring non‐trivial communication overhead.  
+\end{itemize}
+
+What is missing is a true edge‐centric continuous‐learning loop that:
+
+\begin{itemize}
+  \item Triggers lightweight, per‐sample retraining on mismatches (\texttt{partial\_fit}) at the node, minimizing data movement.  
+  \item Logs and batches only retrain events to synchronize with the server as needed, reducing uplink frequency.
+\end{itemize}
+
+\subsection{Incomplete Energy and Latency Trade‐Off Analysis}
+
+While individual works assess energy savings of clustering \cite{Abbassi2022} or inference energy of TinyML \cite{Banbury2020}, few studies provide an end‐to‐end quantitative analysis of:
+
+\begin{itemize}
+  \item Static vs.\ dynamic energy per sensing epoch, including both local inference and retraining costs.  
+  \item Cycle latency under realistic mismatch rates and retrain frequencies.
+\end{itemize}
+
+A comprehensive framework that unifies static baselines with dynamic, continuous‐learning overhead is still lacking.
+
+\subsection{Summary}
+
+These gaps collectively highlight the need for an integrated methodology that:
+
+\begin{enumerate}
+  \item Performs \emph{spatio‐temporal clustering} with energy‐aware head selection.  
+  \item Deploys a \emph{TinyML inference} model on‐node, enhanced with on‐the‐fly \texttt{partial\_fit()} updates.  
+  \item Delivers a full-spectrum \emph{energy and latency model} comparing static and continuous‐learning scenarios.
+\end{enumerate}
+
+The present thesis addresses these gaps by developing an end‐to‐end pipeline—implemented in Python notebooks and scripts—that spans data cleaning, clustering, TinyML training, online retraining simulation, and performance evaluation.
+
+
+
+
+
+\newpage
+\section{Objectives}
+
+The overarching goal of this thesis is to develop and evaluate an integrated framework for energy-efficient data transmission in WSN-assisted IoT by combining spatio-temporal clustering, on-node TinyML inference, and continuous online learning.  To realize this goal, we have defined the following specific objectives:
+
+\begin{enumerate}
+  \item \textbf{Design a Spatio-Temporal Clustering Scheme.}  
+    \begin{itemize}
+      \item \emph{Spatial clustering:} employ the K-Means algorithm to partition sensor nodes into clusters based on their physical coordinates.  
+      \item \emph{Temporal feature integration:} augment each node’s feature vector with time-of-day attributes (day, hour, minute, second) to capture diurnal variations in sensor readings.  
+      \item \emph{Energy-aware head selection:} within each spatial cluster, select the cluster head by maximizing the ratio of residual battery energy to distance from the cluster centroid:
+      \[
+        h_k = \arg\max_{i\in\mathcal{C}_k}\;\frac{E_{\mathrm{res},i}}{d(x_i,\mu_k)}.
+      \]
+    \end{itemize}
+
+  \item \textbf{Implement Lightweight On-Node TinyML Inference.}  
+    \begin{itemize}
+      \item \emph{Model choice:} develop a Decision Tree regressor (max\_depth=5) and an online SGD regressor as candidate TinyML models.  
+      \item \emph{Feature pipeline:} standardize all numeric features (timestamp, mote\_id, humidity, light, voltage, temporal features) for efficient inference on microcontroller-class hardware.  
+      \item \emph{Baseline evaluation:} measure the static mismatch rate 
+      \(\displaystyle p_{\mathrm{mis}}=\frac{1}{N}\sum_{i=1}^N\mathbf{1}(|\hat y_i-y_i|>\Delta)\)
+      with \(\Delta=2^\circ\mathrm{C}\), and export \(p_{\mathrm{mis}}\) for energy and latency models.
+    \end{itemize}
+
+  \item \textbf{Develop Static Energy and Latency Models.}  
+    \begin{itemize}
+      \item \emph{Energy model:} compute sensing, processing (inference), and communication energy per epoch as
+      \[
+        E_{\mathrm{epoch}} 
+        = I_{\mathrm{sense}} V t_{\mathrm{sense}}
+        + I_{\mathrm{proc}} V (t_{\mathrm{proc}} + t_{\mathrm{infer}})
+        + p_{\mathrm{mis}}\,(E_{\mathrm{tx}}+E_{\mathrm{rx}})\,.
+      \]
+      \item \emph{Latency model:} derive per-cycle latency including clustering, sensing, inference, comparison, and transmission:
+      \[
+        T_{\mathrm{cycle}}
+        = t_{\mathrm{cluster}} + t_{\mathrm{sense}} + t_{\mathrm{infer}} + t_{\mathrm{cmp}}
+        + p_{\mathrm{mis}}\,t_{\mathrm{tx}}.
+      \]
+      \item \emph{Parameter sweep:} evaluate how varying \(p_{\mathrm{mis}}\) from 0.1 to 0.5 affects energy and latency.
+    \end{itemize}
+
+  \item \textbf{Simulate Continuous Online Learning.}  
+    \begin{itemize}
+      \item \emph{Mismatch detection:} stream test data sample-by-sample, detect mismatches \(\bigl|\hat y - y\bigr|>\Delta\).  
+      \item \emph{Online update:} on each mismatch, invoke \texttt{.partial\_fit()} to update the SGDRegressor, and record the retrain event index and mismatch rate.  
+      \item \emph{Retrain frequency:} compute \(f_{\rm retrain} = \tfrac{\#\text{retrain events}}{\#\text{samples}}\), and final mismatch rate after adaptation.
+    \end{itemize}
+
+  \item \textbf{Quantify Dynamic Energy and Latency Trade-Offs.}  
+    \begin{itemize}
+      \item \emph{Dynamic energy:} incorporate server-side retraining cost 
+      \(E_{\mathrm{retrain}}=P_{\mathrm{srv}}\,t_{\mathrm{retrain}}\)
+      to obtain
+      \[
+        E_{\mathrm{epoch}}^{\mathrm{dyn}}
+        = E_{\mathrm{epoch}}^{\mathrm{static}}
+        + f_{\mathrm{retrain}}\,E_{\mathrm{retrain}}.
+      \]
+      \item \emph{Dynamic latency:} add average retrain delay to static latency:
+      \[
+        T_{\mathrm{cycle}}^{\mathrm{dyn}}
+        = T_{\mathrm{cycle}}
+        + f_{\mathrm{retrain}}\,t_{\mathrm{retrain}}.
+      \]
+      \item \emph{Visualization:} prepare bar charts and mismatch-rate evolution plots to compare static vs.\ dynamic metrics.
+    \end{itemize}
+
+  \item \textbf{Provide an Open-Source Implementation and Documentation.}  
+    \begin{itemize}
+      \item \emph{Notebooks and scripts:} organize code into numbered Jupyter notebooks and Python scripts for reproducibility.  
+      \item \emph{Figures and tables:} generate all plots and summary tables automatically within notebooks.  
+      \item \emph{Thesis integration:} embed code snippets, equations, and results into the written report for a cohesive end-to-end narrative.
+    \end{itemize}
+\end{enumerate}
+
+\vspace{1em}
+\noindent\textbf{Expected Length:} This set of objectives guides approximately 1.5 to 2 A4 pages of detailed discussion, complete with equations, bullet points, and rationale for each component of the framework.
+
+
+\newpage
+\section{Methodology}
+
+This chapter details the end‐to‐end methodology developed to achieve the objectives outlined previously. The methodology consists of four major components: (1) Data Preparation and Feature Engineering, (2) Spatio-Temporal Clustering and Cluster-Head Selection, (3) TinyML Model Training and Static Analysis, and (4) Continuous Online Learning with Dynamic Energy and Latency Evaluation. Each component is implemented in dedicated Jupyter notebooks and Python scripts to ensure reproducibility.
+
+\subsection{1. Data Preparation and Feature Engineering}
+
+\paragraph{1.1 Dataset Ingestion.}  
+We begin by loading the Intel Lab WSN dataset, provided in two whitespace-delimited text files:  
+\texttt{model\_data.txt} (training partition) and \texttt{realtime\_data.txt} (test partition). Using \texttt{pandas.read\_csv(sep=r'\textbackslash s+', engine='python')}, we assign column names:
+\[
+  \{\mathtt{date},\;\mathtt{time},\;\mathtt{timestamp},\;\mathtt{mote\_id},\;\mathtt{temperature},\;\mathtt{humidity},\;\mathtt{light},\;\mathtt{voltage}\}.
+\]
+
+\paragraph{1.2 Cleaning and Splitting.}  
+Non‐numeric or missing entries in \texttt{date} and \texttt{time} are coerced to \texttt{NaT} via \texttt{pd.to\_datetime(errors='coerce')}, then dropped or imputed. We chronologically split the combined 5\,000 samples into 40\% (2\,000) for initial model fitting and 60\% (3\,000) for simulating real‐time data streaming.
+
+\paragraph{1.3 Temporal Feature Extraction.}  
+From the parsed \texttt{date} and \texttt{time}, we derive:
+\[
+  \begin{aligned}
+    \mathtt{day}  &= \text{date.day},\quad
+    \mathtt{month} = \text{date.month},\\
+    \mathtt{hour} &= \text{time.hour},\quad
+    \mathtt{minute} = \text{time.minute},\quad
+    \mathtt{second} = \text{time.second}.
+  \end{aligned}
+\]
+These features, along with \texttt{timestamp}, \texttt{mote\_id}, \texttt{humidity}, \texttt{light}, and \texttt{voltage}, form the numeric input vector for all subsequent models.
+
+\subsection{2. Spatio-Temporal Clustering and Cluster-Head Selection}
+
+\paragraph{2.1 Spatial K-Means.}  
+We extract the $(x,y)$ coordinates of each mote and apply the K-Means algorithm (scikit-learn) to partition nodes into $K$ clusters by minimizing:
+\[
+  \sum_{k=1}^K \sum_{i \in \mathcal{C}_k} \| \mathbf{x}_i - \mu_k \|^2.
+\]
+The number of clusters $K$ is chosen based on network size and desired head density.
+
+\paragraph{2.2 Energy-Aware Head Selection.}  
+Within each cluster $\mathcal{C}_k$, the cluster head $h_k$ is selected to maximize the ratio of residual energy $E_{\mathrm{res},i}$ to distance from the centroid $\mu_k$:
+\[
+  h_k = \arg\max_{i\in\mathcal{C}_k}\frac{E_{\mathrm{res},i}}{d(\mathbf{x}_i,\mu_k)}.
+\]
+This heuristic balances load by preferring nodes with both high energy and central location, as implemented in \texttt{Cluster\_head\_selection.ipynb}.
+
+\subsection{3. TinyML Model Training and Static Analysis}
+
+\paragraph{3.1 Model Selection and Training.}  
+We evaluate two regressors:
+\begin{itemize}
+  \item \emph{Decision Tree} (\texttt{DecisionTreeRegressor(max\_depth=5)})  
+  \item \emph{Online SGD} (\texttt{SGDRegressor(max\_iter=1, tol=None)})  
+\end{itemize}
+Both are trained on the 2\,000‐sample training set within \texttt{model\_training\_and\_prediction.ipynb}.
+
+\paragraph{3.2 Static Mismatch Rate.}  
+On the 3\,000‐sample test set, predictions $\hat y_i$ are compared to true values $y_i$. We define a mismatch if $|\hat y_i - y_i| > 2^\circ\mathrm{C}$ and compute:
+\[
+  p_{\mathrm{mis}} = \frac{1}{N}\sum_{i}\mathbf{1}(|\hat y_i - y_i| > 2).
+\]
+The resulting $p_{\mathrm{mis}}\approx0.3296$ is written to \texttt{p\_mis.txt} for reuse.
+
+\paragraph{3.3 Baseline Energy \& Latency Computation.}  
+Using datasheet-specified currents and operational timings, we calculate:
+\[
+  E_{\mathrm{epoch}}
+  = I_{\mathrm{sense}}Vt_{\mathrm{sense}}
+  + I_{\mathrm{proc}}V(t_{\mathrm{proc}}+t_{\mathrm{infer}})
+  + p_{\mathrm{mis}}(E_{\mathrm{tx}}+E_{\mathrm{rx}}),
+\]
+\[
+  T_{\mathrm{cycle}}
+  = t_{\mathrm{cluster}}+t_{\mathrm{sense}}+t_{\mathrm{infer}}+t_{\mathrm{cmp}}
+  + p_{\mathrm{mis}}\,t_{\mathrm{tx}}.
+\]
+These are implemented in \texttt{energy\_consumption.ipynb} and \texttt{Latency\_and\_delay\_model.ipynb}.
+
+\subsection{4. Continuous Online Learning and Dynamic Evaluation}
+
+\paragraph{4.1 Retraining Simulation.}  
+In \texttt{retraining\_simulation.ipynb}, the test set is streamed one sample at a time into an \texttt{SGDRegressor}. Upon each mismatch ($|\hat y - y|>2$), we call \texttt{partial\_fit} on that single sample and log:
+\[
+  \text{retrain\_events},\quad \text{mismatch\_rates} \;(\text{prior to each retrain}).
+\]
+
+\paragraph{4.2 Retrain Frequency \& Final Accuracy.}  
+From the first 2\,000 streamed samples we compute:
+\[
+  f_{\rm retrain}
+  = \frac{\# \text{retrain\_events}}{\# \text{samples}}
+  \approx 0.778,
+  \quad
+  p_{\mathrm{mis}}^{\mathrm{final}} \approx 0.778.
+\]
+
+\paragraph{4.3 Dynamic Energy and Latency.}  
+Including server retrain cost ($P_{\mathrm{srv}}=0.5\,$W, $t_{\mathrm{retrain}}=2\,$s), we derive:
+\[
+  E_{\mathrm{epoch}}^{\mathrm{dyn}}
+  = E_{\mathrm{epoch}} + f_{\mathrm{retrain}}P_{\mathrm{srv}}t_{\mathrm{retrain}},
+\]
+\[
+  T_{\mathrm{cycle}}^{\mathrm{dyn}}
+  = T_{\mathrm{cycle}} + f_{\mathrm{retrain}}t_{\mathrm{retrain}}.
+\]
+Results are visualized via bar charts and mismatch‐rate evolution plots.
+
+\paragraph{4.4 Summary of Implementation.}  
+All code is organized into numbered notebooks (\texttt{01\_}–\texttt{06\_}) and corresponding Python scripts. Figures and tables are generated programmatically within the notebooks, and key metrics are exported for inclusion in the thesis report.
+
+\medskip
+
+This methodology provides a cohesive framework—from raw data to dynamic, continuous learning—enabling rigorous evaluation of energy and latency trade‐offs in WSN‐assisted IoT deployments.```
+
+
+\newpagea
+\section{Work Done So Far}
+
+This section summarizes the progress achieved to date.  The presentation below is organized by the sequential pipeline used in the project (each item corresponds to a notebook / script in the repository).  For each stage I list the purpose, what I implemented, key numerical results, and the main artifacts (files/plots) produced.
+
+\subsection{Data Preparation and Feature Engineering}
+
+\begin{itemize}
+  \item \textbf{Purpose:} load the Intel Lab WSN dataset, clean malformed entries, and create numeric features suitable for TinyML models.
+  \item \textbf{What I implemented:}
+    \begin{itemize}
+      \item Read \texttt{model\_data.txt} and \texttt{realtime\_data.txt} using \texttt{pandas.read\_csv(sep=r'\textbackslash s+',engine='python')}.
+      \item Fixed timestamp parsing errors by coercing \texttt{date} and \texttt{time} with \texttt{pd.to\_datetime(...,errors='coerce')}; extracted \texttt{day, month, hour, minute, second}.
+      \item Converted all model inputs to numeric with \texttt{pd.to\_numeric(errors='coerce').fillna(0)} to avoid training errors (e.g. \texttt{ValueError: could not convert string to float}).
+      \item Chronological split: 5\,000 total samples $\rightarrow$ 2\,000 (40\%) training set, 3\,000 (60\%) streamed test set.
+    \end{itemize}
+  \item \textbf{Artifacts:} \texttt{01\_data\_prep.ipynb}, cleaned CSVs (\texttt{train.csv}, \texttt{test.csv}), and diagnostic plots (timestamp distribution).
+\end{itemize}
+
+\subsection{Spatio-Temporal Clustering \& Cluster-Head Selection}
+
+\begin{itemize}
+  \item \textbf{Purpose:} group spatially-close motes and pick energy-aware cluster heads to reduce transmissions and balance energy.
+  \item \textbf{What I implemented:}
+    \begin{itemize}
+      \item K-Means clustering on mote coordinates to obtain clusters $\mathcal{C}_k$ and centroids $\mu_k$.
+      \item Energy-aware head selection metric:
+        \[
+          h_k=\arg\max_{i\in\mathcal{C}_k}\frac{E_{\mathrm{res},i}}{d(x_i,\mu_k)}
+        \]
+        (implemented in \texttt{02\_cluster\_head\_selection.ipynb}).
+      \item Visualized clusters and selected heads to validate spatial grouping.
+    \end{itemize}
+  \item \textbf{Artifacts:} \texttt{clusters.png}, \texttt{cluster\_head\_map.png}, \texttt{02\_cluster\_head\_selection.ipynb}.
+\end{itemize}
+
+\subsection{TinyML Model Training \& Static Evaluation}
+
+\begin{itemize}
+  \item \textbf{Purpose:} train lightweight models for on-node inference and compute the static mismatch baseline.
+  \item \textbf{What I implemented:}
+    \begin{itemize}
+      \item Trained \texttt{DecisionTreeRegressor(max\_depth=5)} and prototyped \texttt{SGDRegressor} on the 2\,000-sample training set (\texttt{03\_model\_training\_and\_prediction.ipynb}).
+      \item Evaluated on the 3\,000-sample streamed test set and computed the static mismatch rate:
+        \[
+          p_{\mathrm{mis}}
+          = \frac{1}{N}\sum_{i=1}^N \mathbf{1}\bigl(|\hat y_i - y_i| > 2^\circ\mathrm{C}\bigr)
+          \approx 0.3296.
+        \]
+      \item Saved baseline to \texttt{p\_mis.txt} for downstream notebooks.
+    \end{itemize}
+  \item \textbf{Artifacts:} \texttt{03\_model\_training\_and\_prediction.ipynb}, \texttt{p\_mis.txt}, feature importance plots and prediction vs truth plots.
+\end{itemize}
+
+\subsection{Static Energy Modeling}
+
+\begin{itemize}
+  \item \textbf{Purpose:} compute average per-epoch energy when only mismatches are transmitted.
+  \item \textbf{Method / formula:}
+    \[
+      E_{\rm epoch} = E_{\rm sense} + E_{\rm proc} + p_{\rm mis}\,(E_{\rm tx}+E_{\rm rx})
+    \]
+    where each term is computed from datasheet currents, supply voltage and measured timings.
+  \item \textbf{Key numbers (measured / used):}
+    \[
+      p_{\mathrm{mis}} = 0.3296,\quad E_{\rm epoch}\approx 2.127\ \mathrm{mJ}.
+    \]
+  \item \textbf{Artifacts:} \texttt{04\_energy\_consumption.ipynb}, \texttt{energy\_vs\_pmis.png} (parameter sweep).
+\end{itemize}
+
+\subsection{Static Latency Modeling}
+
+\begin{itemize}
+  \item \textbf{Purpose:} estimate per-cycle delay including sensing, inference and the (probabilistic) TX time.
+  \item \textbf{Method / formula:}
+    \[
+      T_{\rm cycle} = t_{\rm cluster}+t_{\rm sense}+t_{\rm infer}+t_{\rm cmp} + p_{\rm mis}\,t_{\rm tx}.
+    \]
+  \item \textbf{Key number:} using measured and estimated delays (and $p_{\rm mis}$ above) we reported:
+    \[
+      T_{\rm cycle}\approx 0.83\ \mathrm{s}.
+    \]
+  \item \textbf{Artifacts:} \texttt{05\_latency\_and\_delay\_model.ipynb}, \texttt{latency\_vs\_pmis.png}.
+\end{itemize}
+
+\subsection{Continuous-Learning Simulation \& Dynamic Evaluation}
+
+\begin{itemize}
+  \item \textbf{Purpose:} simulate the online pipeline where nodes run TinyML locally, report mismatches, and the server incrementally retrains on those mismatch samples.
+  \item \textbf{What I implemented:}
+    \begin{itemize}
+      \item Built an online loop in \texttt{06\_retraining\_simulation.ipynb}: stream the first 2\,000 test samples through an \texttt{SGDRegressor}. On each mismatch ($|\hat y-y|>2^\circ\mathrm{C}$) call \texttt{partial\_fit([x],[y])} and log the event.
+      \item Counted retrain events: $\#\text{retrain\_events}=1{,}556$, so
+        \[
+          f_{\mathrm{retrain}} = \frac{1{,}556}{2{,}000} \approx 0.778.
+        \]
+      \item Derived dynamic energy and latency including server retrain cost:
+        \[
+          E_{\mathrm{epoch}}^{\mathrm{dyn}} = E_{\mathrm{epoch}} + f_{\mathrm{retrain}} \, E_{\mathrm{retrain}}
+          \approx 780.127\ \mathrm{mJ},
+        \]
+        \[
+          T_{\mathrm{cycle}}^{\mathrm{dyn}} = T_{\mathrm{cycle}} + f_{\mathrm{retrain}} \, t_{\mathrm{retrain}}
+          \approx 2.39\ \mathrm{s}.
+        \]
+        (Used $E_{\mathrm{retrain}} = P_{\rm srv}\cdot t_{\rm retrain}$ with $P_{\rm srv}=0.5\,$W and $t_{\rm retrain}=2\,$s.)
+    \end{itemize}
+  \item \textbf{Artifacts:} \texttt{06\_retraining\_simulation.ipynb}, \texttt{mismatch\_events.csv}, \texttt{mismatch\_evolution.png}, and static vs dynamic comparison plots.
+\end{itemize}
+
+\subsection{Summary and Next Steps}
+
+\begin{itemize}
+  \item \textbf{Status:} All core modules are implemented, tested and documented: data cleaning, spatio-temporal clustering, TinyML training & inference, static energy/latency modeling, and the continuous learning simulation.
+  \item \textbf{Produced artifacts:} six numbered notebooks (\texttt{01\_}--\texttt{06\_}), cleaned datasets, metric files (\texttt{p\_mis.txt}, \texttt{mismatch\_events.csv}), and all diagnostic plots used in the presentation.
+  \item \textbf{Planned next steps:}
+    \begin{enumerate}
+      \item Port the final TinyML model to an MCU (Arduino Nano 33 BLE or similar) and measure on-device inference time/energy.
+      \item Tune the mismatch threshold and retrain buffer strategy to reduce $f_{\rm retrain}$ while maintaining accuracy.
+      \item Extend the evaluation to multi-sink / mobile-sink scenarios and evaluate resilience to concept drift.
+    \end{enumerate}
+\end{itemize}
+
+% Small note about references for formulas (to include in the final thesis references.bib)
+% Key references used for formula derivations and system assumptions:
+%  - Makhoul & Boutaba (spatio-temporal clustering)
+%  - Abbassi & Ben-Othman (cluster-head metrics)
+%  - Li & Zhao (mismatch rate / TinyML on IoT)
+%  - Karras & Christos (latency modeling in WSN)
+% These are cited in the notebooks and in the presentation.
+
+% End of Work Done So Far section
+
+
+
+
+\newpage
+\section{Conclusion}
+
+This progress report has outlined the foundational work undertaken for the research on \textbf{Towards Energy-Efficient Data Transmission in WSN-Assisted IoT using Spatio-Temporal Clustering and TinyML}. The study addresses key challenges in wireless sensor networks (WSNs), particularly focusing on \textbf{energy efficiency, data redundancy reduction, mobile sink optimization, secure data aggregation, and predictive analytics using TinyML}. A comprehensive literature review has been conducted to analyze existing methodologies and identify research gaps. These include inefficient cluster head selection, high energy consumption in multi-hop data transmission, limited predictive analytics for anomaly detection, and security vulnerabilities in WSN data aggregation.  
+
+The study proposes a \textbf{spatio-temporal clustering framework} to optimize energy consumption by leveraging spatial and temporal correlations among sensor nodes, ensuring efficient data aggregation and reducing redundant transmissions. Additionally, a \textbf{mobile sink-driven data collection strategy} has been conceptualized to balance energy distribution across sensor nodes and reduce hotspot formation. The research also explores the integration of \textbf{TinyML for edge-based predictive analytics}, enabling real-time anomaly detection and reducing unnecessary data transmissions, further enhancing network efficiency. Furthermore, mechanisms for \textbf{resilient and secure data aggregation} have been considered, incorporating trust-based fusion techniques and lightweight cryptographic methods to protect data integrity in WSNs.  
+
+So far, significant theoretical groundwork has been laid, and potential implementation strategies have been evaluated. The next phase of this research will focus on \textbf{practical implementation, simulation-based performance evaluation, and validating the proposed methodologies} using real-world WSN deployment scenarios. By addressing the identified research gaps, this study aims to contribute towards a \textbf{scalable, energy-efficient, and secure WSN-assisted IoT framework}, ultimately improving network longevity, data accuracy, and real-time decision-making in IoT applications.
+
+
+
+%\section{RESULTS AND DISCUSSION}
+%Write here.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcitestyle{numbers}
+\setlinespacing{1}
+\bibliographystyle{kluwer}
+\newpage
+\bibliography{my}
+\end{document}
